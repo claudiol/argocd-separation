@@ -73,7 +73,7 @@ clusterGroup:
         - /environments/dev/values-py-dev-apps.yaml
       annotations:
         argocd.argoproj.io/sync-wave: "1"
-    # Python workload built from github.com/claudiol/bank-demo-apps.git (northwater).
+    # Python workload built from github.com/claudiol/bank-demo-apps.git.
     # The platform Argo CD skips this entry. values-py-dev-apps.yaml enables it, and
     # py-apps-clustergroup creates the Application in the apps-gitops namespace.
     py-app:
