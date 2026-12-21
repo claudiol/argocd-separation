@@ -21,7 +21,7 @@ The platform instance is cluster-scoped. It creates namespaces, installs operato
 
 `apps-argocd` creates the second instance. It writes three objects into the `apps-gitops` namespace:
 
-- An `ArgoCD` named `apps-gitops`. The OpenShift GitOps operator turns that into a namespace-scoped Argo CD with its own server, repo server, and application controller.
+- An `ArgoCD` named `apps-gitops`. The OpenShift GitOps operator turns that into a namespace-scoped Argo CD with its own server, repository server, and application controller.
 - An `AppProject` (`py-business-apps` or `java-business-apps`). Its destination list is only the workload namespace. `clusterResourceWhitelist` is empty, so it cannot create cluster-scoped objects. Subscriptions, Roles, and RoleBindings are blacklisted.
 - A `Role` and `RoleBinding` in the workload namespace for the ServiceAccount `apps-gitops-argocd-application-controller`. That account can manage Deployments, Services, Routes, ImageStreams, and BuildConfigs in that namespace. It has no cluster-admin binding.
 

@@ -17,8 +17,6 @@ clusterContract:
     - name: java-test
       clusterGroup: java-test-config
       environment: test
-    - banner-ns:
-        operatorGroup: true
 
 clusterGroup:
   name: foundation1
@@ -30,6 +28,9 @@ clusterGroup:
       operatorGroup: false
       annotations:
         argocd.argoproj.io/compare-options: IgnoreExtraneous
+    banner-ns:
+      operatorGroup: true
+
   subscriptions:
     acm:
       name: advanced-cluster-management
