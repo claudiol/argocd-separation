@@ -60,4 +60,4 @@ Java spokes use the same waves with `java-platform`, `java-apps-clustergroup`, a
 
 Advanced Cluster Management on the hub selects a ManagedCluster labeled `clusterGroup=py-dev-config` and applies `values-py-dev-config.yaml` through the spoke's platform Argo CD. That sync follows the waves above. `apps-gitops` then syncs `charts/spoke/py-apps` into the `py-app` namespace.
 
-On dev, that chart's BuildConfig clones `https://github.com/claudiol/bank-demo-apps.git`, uses the `northwater` directory, and builds image tag `dev` into the local ImageStream. The Deployment runs that image. The spoke must be able to reach that Git repository and pull the UBI Python builder image. Test and production turn the build off and expect the tags `qa-1` and `release-1` to already be present.
+On dev, that chart's BuildConfig clones `https://github.com/claudiol/bank-demo-apps.git`, uses the directory, and builds image tag `dev` into the local ImageStream. The Deployment runs that image. The spoke must be able to reach that Git repository and pull the UBI Python builder image. Test and production turn the build off and expect the tags `qa-1` and `release-1` to already be present.
