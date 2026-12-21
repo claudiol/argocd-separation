@@ -28,6 +28,9 @@ clusterGroup:
       operatorGroup: false
       annotations:
         argocd.argoproj.io/compare-options: IgnoreExtraneous
+    banner-ns:
+      operatorGroup: true
+
   subscriptions:
     acm:
       name: advanced-cluster-management
@@ -58,6 +61,11 @@ clusterGroup:
           limit: 20
         syncOptions:
           - RespectIgnoreDifferences=true
+    cluster-banner:
+      name: cluster-banner
+      namespace: banner-ns
+      argoProject: hub
+      path: charts/hub/cluster-banner
     cluster-contract:
       name: cluster-contract
       namespace: open-cluster-management
