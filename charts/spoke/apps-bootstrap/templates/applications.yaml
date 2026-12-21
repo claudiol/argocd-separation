@@ -6,7 +6,7 @@
 {{- $revision := .Values.global.targetRevision | default "main" -}}
 {{- range $key, $app := $apps }}
 {{- $project := $app.argoProject | default $app.project | default "" -}}
-{{- if ne $project "platform-config" }}
+{{- if and (not $app.disabled) (ne $project "platform-config") }}
 {{- if not (has $app.namespace $allowed) }}
 {{- fail (printf "application %s targets %s, which is outside appsGitops.managedNamespaces" $app.name $app.namespace) }}
 {{- end }}

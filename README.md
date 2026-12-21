@@ -117,6 +117,8 @@ charts/spoke/py-apps/
 charts/spoke/java-apps/
 ```
 
+How the spoke charts divide platform Argo CD from `apps-gitops` is described in `charts/spoke/README.md`.
+
 `charts/hub/acm-clusters` records the label contract.
 It does not create cloud ClusterDeployment objects.
 

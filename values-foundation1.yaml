@@ -17,6 +17,8 @@ clusterContract:
     - name: java-test
       clusterGroup: java-test-config
       environment: test
+    - banner-ns:
+        operatorGroup: true
 
 clusterGroup:
   name: foundation1
@@ -58,6 +60,11 @@ clusterGroup:
           limit: 20
         syncOptions:
           - RespectIgnoreDifferences=true
+    cluster-banner:
+      name: cluster-banner
+      namespace: banner-ns
+      argoProject: hub
+      path: charts/hub/cluster-banner
     cluster-contract:
       name: cluster-contract
       namespace: open-cluster-management
