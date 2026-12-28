@@ -29,11 +29,7 @@ Those paths are symlinks into `environments/<env>/`.
 
 The platform clustergroup is reconciled by the cluster-scoped `openshift-gitops` instance:
 
-<<<<<<< HEAD
 1. Sync wave -1 installs cert-manager and the external-secrets operator, then applies the platform chart (network policy, and on the Java production spoke a sharded IngressController).
-=======
-1. Sync wave -1 installs cert-manager and the external-secrets operator, then applies the platform chart (network policy, and on the java production spoke a sharded IngressController).
->>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
 2. Sync wave 0 installs a namespace-scoped Argo CD named `apps-gitops`.
 3. Sync wave 1 creates Application objects in the `apps-gitops` namespace.
 
@@ -75,11 +71,7 @@ Expect `openshift-gitops` in `openshift-gitops` and `apps-gitops` in `apps-gitop
 | Workload | Namespace | Dev build |
 | --- | --- | --- |
 | py | py-app | in-cluster BuildConfig, tag `dev` |
-<<<<<<< HEAD
 | Java | java-app | in-cluster BuildConfig, tag `dev` |
-=======
-| java | java-app | in-cluster BuildConfig, tag `dev` |
->>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
 
 `source.contextDir` in each application chart selects the directory in bank-demo-apps.
 That directory name is defined by the application repository.
@@ -125,11 +117,8 @@ charts/spoke/py-apps/
 charts/spoke/java-apps/
 ```
 
-<<<<<<< HEAD
 How the spoke charts divide platform Argo CD from `apps-gitops` is described in `charts/spoke/README.md`.
 
-=======
->>>>>>> 36446c4 (Separate platform and application Argo CD on each spoke.)
 `charts/hub/acm-clusters` records the label contract.
 It does not create cloud ClusterDeployment objects.
 
